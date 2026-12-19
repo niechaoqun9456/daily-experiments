@@ -1,0 +1,8 @@
+{
+  "name": "Flutter + Android (API 37.2 + emulator)",
+  "user": "ubuntu",
+  "virtualization": "nested",
+  "baseInstall": "[ ! -d '/agent/repos/daily-experiments' ] || cd '/agent/repos/daily-experiments' || exit $?\nchmod +x .cursor/baseInstall.sh .cursor/start-android-emulator.sh\nbash .cursor/baseInstall.sh",
+  "install": "true",
+  "start": ""
+}
