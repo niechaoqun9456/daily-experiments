@@ -26,24 +26,37 @@ SESSION_NAME="android-emulator"
 tmux -f /exec-daemon/tmux.portal.conf has-session -t "=${SESSION_NAME}" 2>/dev/null && \
   tmux -f /exec-daemon/tmux.portal.conf kill-session -t "${SESSION_NAME}" || true
 
-tmux -f /exec-daemon/tmux.portal.conf new-session -d -s "${SESSION_NAME}" -- \
+tmux -f /exec-daemon/tmux.portal.conf new-session -d -s "${SESSION_NAME}" -e DISPLAY="${DISPLAY:-:1}" -- \
   emulator -avd "${AVD_NAME}" \
     -no-audio \
     -no-boot-anim \
     -gpu swiftshader_indirect \
+    -memory 4096 \
     -no-snapshot \
+    -crash-report-mode disabled \
     2>&1 | tee "/tmp/${SESSION_NAME}.log"
 
 echo "Started emulator in tmux session: ${SESSION_NAME} (log: /tmp/${SESSION_NAME}.log)"
 
-for _ in $(seq 1 120); do
-  if adb wait-for-device 2>/dev/null && adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then
-    echo "Emulator boot completed."
-    adb devices -l
-    exit 0
-  fi
-  sleep 2
-done
+wait_for_pm() {
+  for _ in $(seq 1 90); do
+  if adb wait-for-device 2>/dev/null \
+    && adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1 \
+    && adb shell pm path android 2>/dev/null | grep -q package \
+    && adb shell cmd package list packages 2>/dev/null | head -1 | grep -q package; then
+      sleep 8
+      return 0
+    fi
+    sleep 2
+  done
+  return 1
+}
+
+if wait_for_pm; then
+  echo "Emulator boot completed (PackageManager ready)."
+  adb devices -l
+  exit 0
+fi
 
 echo "Timed out waiting for emulator boot; check /tmp/${SESSION_NAME}.log" >&2
 exit 1
