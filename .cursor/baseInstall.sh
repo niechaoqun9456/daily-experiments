@@ -58,6 +58,18 @@ if ! avdmanager list avd | grep -q "Name: ${ANDROID_AVD_NAME}"; then
     --force
 fi
 
+# cmdline-tools 19 writes target=android-0 for android-37.2. Repair it so the
+# emulator enables GLDirectMem and SurfaceFlinger can stay up.
+AVD_INI="${HOME}/.android/avd/${ANDROID_AVD_NAME}.ini"
+AVD_TARGET="$(printf '%s\n' "${ANDROID_SYSTEM_IMAGE}" | cut -d';' -f2)"
+if [[ -f "${AVD_INI}" && -n "${AVD_TARGET}" ]]; then
+  if grep -q '^target=' "${AVD_INI}"; then
+    sed -i "s/^target=.*/target=${AVD_TARGET}/" "${AVD_INI}"
+  else
+    printf 'target=%s\n' "${AVD_TARGET}" >> "${AVD_INI}"
+  fi
+fi
+
 if [[ ! -x "${FLUTTER_ROOT}/bin/flutter" ]]; then
   tmp_flutter="$(mktemp)"
   curl -fsSL -o "${tmp_flutter}" \

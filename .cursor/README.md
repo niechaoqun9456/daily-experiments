@@ -33,3 +33,4 @@ flutter devices
 
 - Nested virtualization (`virtualization: "nested"` in `environment.json`) is required for a usable emulator.
 - Verify KVM on a fresh agent booted from the environment build: `[ -r /dev/kvm ] && [ -w /dev/kvm ]` and `emulator -accel-check`.
+- `start-android-emulator.sh` repairs AVD `target=android-0` left by cmdline-tools 19 on API 37.2, enables `GLDirectMem`, and waits until SurfaceFlinger stays up. `boot_completed=1` alone is not enough on this image.
