@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ANR Demo</string>
+    <string name="title">Main-thread ANR</string>
+    <string name="hint">The clock below is posted on the main looper. If it stops, the UI thread is blocked.</string>
+    <string name="clock_idle">UI alive</string>
+    <string name="status_idle">Ready. Tap Trigger ANR, then tap the screen again so InputDispatcher can time out.</string>
+    <string name="status_blocking">Main thread blocked for 25s. Extra taps cannot be dispatched.</string>
+    <string name="status_unblocked">Main thread resumed. If the ANR dialog appeared, the freeze is over.</string>
+    <string name="trigger_anr">Trigger ANR (block 25s)</string>
+    <string name="second_tap">Second tap target</string>
+    <string name="trigger_anr_desc">trigger_anr</string>
+    <string name="second_tap_desc">second_tap_target</string>
+</resources>
