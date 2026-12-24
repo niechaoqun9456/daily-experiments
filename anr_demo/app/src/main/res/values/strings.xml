@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ANR Demo</string>
+    <string name="title">ANR Demo</string>
+    <string name="subtitle">Watch the heartbeat. If it freezes, the main thread is stuck.</string>
+    <string name="heartbeat_idle">Main-thread heartbeat: 0</string>
+    <string name="status_idle">Status: idle</string>
+    <string name="btn_block">Trigger Main Thread Block ANR</string>
+    <string name="btn_deadlock">Trigger Deadlock ANR</string>
+    <string name="hint">After tapping a button, keep tapping the screen. Input dispatching timeout raises the system ANR dialog (5s on most phones; 15s on this emulator).</string>
+</resources>
