@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baseline Profile Demo</string>
+    <string name="title">Baseline Profile Demo</string>
+    <string name="subtitle">Cold-start timing for real class-loading and CPU work. Compare reset vs speed-profile.</string>
+    <string name="breakdown_idle">Waiting for first frame…</string>
+    <string name="profile_checking">ProfileVerifier: checking…</string>
+    <string name="profile_status">ProfileVerifier: compiledWithProfile=%1$s  installResult=%2$d</string>
+    <string name="sdk_missing">SDK init: missing</string>
+    <string name="sdk_summary">SDK init: %1$d modules, %2$d ms, checksum=%3$d</string>
+    <string name="hint">Use the benchmark/release build. Debug disables most AOT. Filter logcat with BaselineProfileDemo. Kill the process between runs for a true cold start.</string>
+</resources>
